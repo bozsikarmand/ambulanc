@@ -1,3 +1,59 @@
-# Ambulanc
+**English** · [Magyar](README.hu.md)
 
-The newest iteration of the Ambulanc project
+# Ambulanc (Laravel rewrite)
+
+A restarted, Laravel-based version of the Ambulanc web application. Ambulanc was a volunteer and animal-transport management site for a wildlife rescue foundation. This repository was started in January 2021 as "the newest iteration of the Ambulanc project", after the 2019 internship version (see `ambulanc2` / `ambulanc-gyak`).
+
+## Status
+
+Archived. Development stopped after one week (22–28 January 2021). Only the user onboarding part was built. The last eight commits only edit `testfile.txt`.
+
+## What it does
+
+- Registration, login, e-mail verification and profile management from Laravel Jetstream (Livewire stack) and Fortify.
+- The `users` table is extended with first, middle and last name, landline and mobile number, and a `status` column (migration `2021_01_22_120813_add_required_columns_to_users_table.php`).
+- The dashboard welcome page guides new users through a three-step identification process, with screenshots in `public/img/`.
+- When a user completes the profile for the first time, the status is set to 2, the user is logged out and a flash message says the account is waiting for administrator approval (`app/Actions/Fortify/UpdateUserProfileInformation.php`).
+
+There is no administrator approval screen and no animal or transport handling in this version. The user interface is in English.
+
+## Tech stack
+
+- PHP ^7.3 | ^8.0, Laravel 8.12
+- Laravel Jetstream 2 (Livewire 2), Fortify, Sanctum, `mattlibera/livewire-flash`
+- Tailwind CSS 2, Alpine.js 2, Laravel Mix 6
+- MySQL (per `.env.example`), database session driver
+
+## Layout
+
+Standard Laravel 8 skeleton. The project-specific parts are:
+
+| Path | Content |
+| :--- | :------ |
+| `app/Actions/Fortify/` | Registration and profile update logic |
+| `database/migrations/2021_01_22_*` | Sessions table and extra user columns |
+| `resources/views/vendor/jetstream/components/welcome.blade.php` | Onboarding steps |
+| `resources/views/auth/login.blade.php` | Flash message after automatic logout |
+| `config/livewire-flash.php` | Flash message configuration |
+| `public/img/` | Guide images |
+
+## Running (historical)
+
+The steps below are the usual ones for a Laravel 8 / Jetstream project of early 2021. They were not re-tested.
+
+```sh
+composer install
+npm install && npm run dev
+cp .env.example .env      # set the MySQL connection
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
+
+## Licence
+
+There is no LICENSE file. The `"license": "MIT"` field in `composer.json` comes from the Laravel skeleton and does not cover the project code. All rights reserved.
+
+## Author
+
+Armand Viktor Bozsik
