@@ -39,7 +39,7 @@ Standard Laravel 8 skeleton. The project-specific parts are:
 
 ## Running (historical)
 
-The steps below are the usual ones for a Laravel 8 / Jetstream project of early 2021. They were not re-tested.
+Tested on 11 December 2026 with **PHP 8.0** (the locked dependencies do not install on PHP 8.1 or later). SQLite works for a quick local run (`DB_CONNECTION=sqlite`); the original setup used MySQL.
 
 ```sh
 composer install
@@ -49,6 +49,8 @@ php artisan key:generate
 php artisan migrate
 php artisan serve
 ```
+
+Tests use an in-memory SQLite database (`phpunit.xml`): `php artisan test` (39 tests, 3 skipped).
 
 ## Languages
 

@@ -39,7 +39,7 @@ Szabványos Laravel 8 váz. A projektre jellemző részek:
 
 ## Futtatás (történeti)
 
-Az alábbi lépések egy 2021 eleji Laravel 8 / Jetstream projekt szokásos lépései. Nem lettek újra kipróbálva.
+2026. december 11-én kipróbálva, **PHP 8.0**-val (a rögzített függőségek PHP 8.1 vagy újabb verzión nem telepíthetők). Gyors helyi futtatáshoz SQLite is elég (`DB_CONNECTION=sqlite`); az eredeti beállítás MySQL-t használt.
 
 ```sh
 composer install
@@ -49,6 +49,8 @@ php artisan key:generate
 php artisan migrate
 php artisan serve
 ```
+
+A tesztek memóriabeli SQLite-adatbázist használnak (`phpunit.xml`): `php artisan test` (39 teszt, 3 kihagyva).
 
 ## Nyelvek
 
