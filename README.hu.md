@@ -15,7 +15,7 @@ Archivált. A fejlesztés egy hét után (2021. január 22–28.) leállt. Csak 
 - A vezérlőpult üdvözlőoldala három lépésben, képernyőképekkel (`public/img/`) vezeti végig az új felhasználót az azonosítási folyamaton.
 - Amikor a felhasználó először kitölti a profilját, a státusza 2 lesz, a rendszer kilépteti, és egy üzenet jelzi, hogy a fiók adminisztrátori jóváhagyásra vár (`app/Actions/Fortify/UpdateUserProfileInformation.php`).
 
-Ebben a változatban nincs adminisztrátori jóváhagyó felület, és nincs állat- vagy szállításkezelés. A felület angol nyelvű.
+Ebben a változatban nincs adminisztrátori jóváhagyó felület, és nincs állat- vagy szállításkezelés. A felület angol és magyar nyelvű (a magyar 2026-ban került bele, lásd: [Nyelvek](#nyelvek)).
 
 ## Technológia
 
@@ -49,6 +49,16 @@ php artisan key:generate
 php artisan migrate
 php artisan serve
 ```
+
+## Nyelvek
+
+A felület angolul (alapértelmezés) és magyarul érhető el. A magyar szövegek a `resources/lang/hu.json` és a `resources/lang/hu/*.php` fájlokban vannak (validáció, hitelesítés, jelszó-visszaállítás, lapozás), a felhasználási feltételek és az adatvédelmi irányelvek helykitöltő szövege pedig a `resources/markdown/*.hu.md` fájlokban.
+
+- Az `.env` fájl `APP_LOCALE` értéke adja meg az alapértelmezett nyelvet (`en` vagy `hu`).
+- Minden oldalon van `English · Magyar` nyelvváltó (jobb felül, illetve a felhasználói menüben). A `/locale/{en|hu}` címet hívja, amely a választást a munkamenetben tárolja; a `SetLocale` middleware minden kérésnél ezt alkalmazza.
+- A nyelvváltást a `tests/Feature/LocaleTest.php` teszteli.
+
+A korábbi, felhasználót létrehozó feature tesztek tiszta checkoutnál hibára futnak, mert a `UserFactory` még a `name` oszlopot tölti ki, amelyet az egyedi migráció lecserélt. Ez a nyelvi munkától független, ezért nem módosult.
 
 ## Licenc
 

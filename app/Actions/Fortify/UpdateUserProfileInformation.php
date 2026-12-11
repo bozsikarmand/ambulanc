@@ -59,7 +59,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'mobiletel' => $input['mobiletel'],
             ])->save();
 
-            flash('Thank you, everything is set! Please wait for the approval of your account by one of our administrators. We will notify you via email once it is done.')->success();
+            flash(__('Thank you, everything is set! Please wait for the approval of your account by one of our administrators. We will notify you via email once it is done.'))->success();
             Auth::logout();
             redirect(route('login'));
         }
@@ -97,7 +97,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
 
         $user->sendEmailVerificationNotification();
 
-        flash('Thank you, everything is set! Please wait for the approval of your account by one of our administrators. We will notify you via email once it is done.')->success();
+        flash(__('Thank you, everything is set! Please wait for the approval of your account by one of our administrators. We will notify you via email once it is done.'))->success();
         Auth::logout();
         redirect(route('login'));
     }

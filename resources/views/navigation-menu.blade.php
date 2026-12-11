@@ -69,6 +69,9 @@
                     </div>
                 @endif
 
+                <!-- Language Switch -->
+                <x-language-switch class="ml-3" />
+
                 <!-- Settings Dropdown -->
                 <div class="ml-3 relative">
                     <x-jet-dropdown align="right" width="48">
@@ -157,6 +160,8 @@
                     <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
                 </div>
             </div>
+
+            <x-language-switch class="mt-3 px-4" />
 
             <div class="mt-3 space-y-1">
                 <!-- Account Management -->

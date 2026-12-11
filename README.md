@@ -15,7 +15,7 @@ Archived. Development stopped after one week (22–28 January 2021). Only the us
 - The dashboard welcome page guides new users through a three-step identification process, with screenshots in `public/img/`.
 - When a user completes the profile for the first time, the status is set to 2, the user is logged out and a flash message says the account is waiting for administrator approval (`app/Actions/Fortify/UpdateUserProfileInformation.php`).
 
-There is no administrator approval screen and no animal or transport handling in this version. The user interface is in English.
+There is no administrator approval screen and no animal or transport handling in this version. The user interface is in English and Hungarian (added in 2026, see [Languages](#languages)).
 
 ## Tech stack
 
@@ -49,6 +49,16 @@ php artisan key:generate
 php artisan migrate
 php artisan serve
 ```
+
+## Languages
+
+The interface is available in English (default) and Hungarian. Hungarian texts are in `resources/lang/hu.json` and `resources/lang/hu/*.php` (validation, authentication, password reset, pagination), and the Terms of Service and Privacy Policy placeholders in `resources/markdown/*.hu.md`.
+
+- `APP_LOCALE` in `.env` sets the default language (`en` or `hu`).
+- Every page has an `English · Magyar` switch (top right, and in the user menu). It calls `/locale/{en|hu}`, which stores the choice in the session; the `SetLocale` middleware applies it on each request.
+- `tests/Feature/LocaleTest.php` covers the switch.
+
+The pre-existing feature tests that create users fail on a clean checkout, because `UserFactory` still sets the `name` column that the custom migration replaced. This is unrelated to the language work and was not changed.
 
 ## Licence
 

@@ -18,6 +18,8 @@
     </head>
     <body>
         <div class="font-sans text-gray-900 antialiased">
+            <x-language-switch class="absolute top-0 right-0 px-6 py-4" />
+
             {{ $slot }}
         </div>
     </body>

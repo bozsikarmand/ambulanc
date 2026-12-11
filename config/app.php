@@ -80,7 +80,22 @@ return [
     |
     */
 
-    'locale' => 'en',
+    'locale' => env('APP_LOCALE', 'en'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Available Locales
+    |--------------------------------------------------------------------------
+    |
+    | The locales a visitor may switch to with the language links. Each one
+    | needs a resources/lang/<code>.json file (English needs none).
+    |
+    */
+
+    'available_locales' => [
+        'en' => 'English',
+        'hu' => 'Magyar',
+    ],
 
     /*
     |--------------------------------------------------------------------------
